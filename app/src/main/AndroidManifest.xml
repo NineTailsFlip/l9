@@ -31,6 +31,10 @@
         android:theme="@style/Theme.Nine"
         android:allowBackup="true">
 
+        <!-- The phone's Settings updates L9 from this repository's releases (nine-core's
+             NineUpdates); L9 doesn't check for updates itself. -->
+        <meta-data android:name="nine.update.repo" android:value="NineTailsFlip/l9" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

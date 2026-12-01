@@ -21,15 +21,16 @@ black, a numbered `*` menu, a hint bar — and adds updates from GitHub and a Re
   Left or Delete closes it, `*` → Close all. On the
   [thor2 image](https://github.com/kloploid/android_vendor_thor2) L9 is the system's Recents
   component and the Recents key opens this screen.
-- **Updates from GitHub Releases** (our addition), and the look chosen in the phone's
-  first-time setup.
+- **Updates from GitHub Releases** (our addition), through the phone's Settings → Updates,
+  and the look chosen in the phone's first-time setup.
 
 ## Installation
 
 Download the APK from [Releases](https://github.com/NineTailsFlip/l9/releases/latest) and
-install it, then choose L9 as the home app. After that L9 checks for a new release once a day
-and offers it; Android asks you to confirm each update. Settings → Updates turns the check off
-or runs it now.
+install it, then choose L9 as the home app. On the
+[thor2 image](https://github.com/kloploid/android_vendor_thor2) new releases come through the
+phone's Settings → Updates, which updates every Nine app from one place; L9 doesn't check for
+updates itself. Elsewhere, install a new release from Releases the same way.
 
 Our builds are `io.github.ninetailsflip.l9`, so they install next to the official L9
 (`life.furrer.l9`) instead of replacing it.
