@@ -66,6 +66,16 @@ class RenameActivityTest {
     }
 
     @Test
+    fun theUpOfTheOkThatOpenedTheScreenDoesNothing() {
+        // The menu opened this screen on OK's DOWN: only the UP of that press arrives here.
+        val activity = open()
+        activity.field().setText("Letters")
+        activity.field().onKeyPreIme(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_CENTER))
+        assertFalse(activity.isFinishing)
+        assertNull(label())
+    }
+
+    @Test
     fun backDeletesACharacterThenLeavesWithoutSaving() {
         val activity = open()
         activity.field().setText("Po")

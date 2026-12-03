@@ -117,19 +117,33 @@ class RenameActivity : NineActivity() {
 class PromptField(context: Context) : EditText(context) {
     var onSubmit: () -> Unit = {}
     var onBackWhenEmpty: () -> Unit = {}
+    private var downKey = 0
+
+    /** True for the UP of a press that started here: a menu opens this screen on OK's DOWN, and
+     *  the UP of that same press would otherwise save the name unchanged and close it at once. */
+    private fun completes(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (event.repeatCount == 0) downKey = event.keyCode
+            return false
+        }
+        val mine = event.action == KeyEvent.ACTION_UP && downKey == event.keyCode && !event.isCanceled
+        if (event.action == KeyEvent.ACTION_UP) downKey = 0
+        return mine
+    }
 
     override fun onKeyPreIme(keyCode: Int, event: KeyEvent): Boolean =
         handleOwnKey(event) || super.onKeyPreIme(keyCode, event)
 
     fun handleOwnKey(event: KeyEvent): Boolean = when (event.keyCode) {
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) onSubmit()
+            if (completes(event)) onSubmit()
             true
         }
         KeyEvent.KEYCODE_BACK -> if (text.isEmpty()) {
-            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) onBackWhenEmpty()
+            if (completes(event)) onBackWhenEmpty()
             true
         } else {
+            downKey = 0
             // With text, Back is a backspace, done here ahead of the IME so one press deletes
             // exactly one character whatever the IME would have done (holding it repeats).
             if (event.action == KeyEvent.ACTION_DOWN) text.delete(text.length - 1, text.length)
