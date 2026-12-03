@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.ninetailsflip.l9"
         minSdk = 34
         targetSdk = 34
-        versionCode = 22
-        versionName = "0.12.3"
+        versionCode = 23
+        versionName = "0.12.4"
     }
 
     if (hasKeystore) {
